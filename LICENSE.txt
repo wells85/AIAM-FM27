@@ -1,0 +1,38 @@
+A.I.A.M — Artificial Intelligence Assistant Manager for Football Manager 27
+Copyright (c) 2026 Craig Wells · Dunwell Software (www.dunwellsoftware.com)
+All Rights Reserved.
+
+PROPRIETARY FREEWARE END-USER LICENCE AGREEMENT (EULA)
+
+1. GRANT OF LICENCE
+Dunwell Software grants you a non-exclusive, non-transferable, revocable licence to
+download, install, and run A.I.A.M solely for personal, non-commercial use alongside
+Football Manager 27.
+
+2. RESTRICTIONS
+You may NOT:
+  (a) Copy, re-upload, mirror, or redistribute the installer, compiled binaries, or
+      bundled assets to third-party websites, forums, Discord servers, or file hosts
+      without prior written permission from Dunwell Software. Always link directly to
+      the official GitHub Release or Sortitoutsi download page.
+  (b) Sell, rent, lease, sublicense, or use A.I.A.M for commercial gain.
+  (c) Decompile, disassemble, reverse engineer, or attempt to extract source code
+      from the compiled executables or binary modules, except to the extent expressly
+      permitted by applicable UK law.
+  (d) Remove or alter any copyright notices, branding, or proprietary marks.
+
+3. THIRD-PARTY SOFTWARE & MODS
+A.I.A.M is an independent fan-made companion tool and is not affiliated with,
+endorsed by, or sponsored by Sports Interactive, SEGA, LM Studio, Mustermann, or
+Heffem. All third-party trademarks and mods remain the property of their respective
+owners.
+
+4. LOCAL AI DISCLAIMER
+A.I.A.M connects strictly to your own locally hosted LLM via LM Studio. Output
+quality, tactical accuracy, and performance vary depending on your GPU VRAM, chosen
+model, and quantisation settings.
+
+5. NO WARRANTY
+This software is provided "AS IS", without warranty of any kind, express or implied.
+In no event shall Dunwell Software or Craig Wells be liable for any damages or loss
+of save data arising from the use of this software.
