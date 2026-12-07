@@ -10,6 +10,20 @@ A.I.A.M is a locally hosted Windows companion application for **Football Manager
 
 ---
 
+## Workbench Showcase
+
+### Dual-Phase Tactical Board (Combined | In Possession | Out of Possession)
+![A.I.A.M Dual-Phase Tactical Board](AIAMScreenshots/Software/tacticsboard.png)
+
+### One-Click FM27 Team Instructions & Player Instruction Overrides
+![FM27 Team Instructions](AIAMScreenshots/Software/teaminstructions.png)
+![Player Instruction Overrides](AIAMScreenshots/Software/playeroverrides.png)
+
+### Club DNA, Crest, Kits & Live Finances
+![Club DNA and Finances](AIAMScreenshots/Software/clubdna.png)
+
+---
+
 ## Key Features
 
 * **Guided 3-Step Tactical Pipeline (One-Click Apply):**
@@ -42,15 +56,17 @@ A.I.A.M works with **any** LLM downloaded in LM Studio, but the **Qwen3** family
 1. Download and install **[LM Studio](https://lmstudio.ai/download)**.
 2. Open LM Studio, go to the **Discover** tab (`Ctrl + 2`), and download your chosen model (search for `Qwen3-14B` or `Qwen3-8B` and select a `Q4_K_M` GGUF quantisation or higher).
 
+![LM Studio Model Selection](AIAMScreenshots/LMstudio/modelname.png)
+
 ### B. FM27 Mods (Mustermann Required · Heffem Optional)
 > *A.I.A.M does not redistribute third-party mod files. Please download them directly from their creators:*
 
 * **Required — BepInEx + Mustermann's Exporter:** Required to export your squad and shortlists to CSV (`Ctrl + A` → `Ctrl + M`).
   * BepInEx: https://builds.bepinex.dev/projects/bepinex_be
-  * Mustermann's Exporter: `[https://www.mediafire.com/file/7pppz6tevddifz6/MustermannExporter.dll/file]` *(Creator hub: https://sortitoutsi.net/fmtv/channel/1818)*
+  * Mustermann's Exporter: https://www.mediafire.com/file/7pppz6tevddifz6/MustermannExporter.dll/file *(Creator hub: https://sortitoutsi.net/fmtv/channel/1818)*
 * **Optional — Heffem's Youth Academy (`Academy2`) & Nations Draw (`Tirage`):** If you do not use these mods, simply leave their paths blank—the **Academy** and **Nations** tabs will stay cleanly dormant with zero errors.
-  * Heffem's Youth Academy: `[https://www.fmscout.com/a-academy-manager-fm27-mod.html]`
-  * Heffem's Nations Draw: `[https://www.fmscout.com/a-nations-draw-fm27-mod.html]`
+  * Heffem's Youth Academy: https://www.fmscout.com/a-academy-manager-fm27-mod.html
+  * Heffem's Nations Draw: https://www.fmscout.com/a-nations-draw-fm27-mod.html
 
 ---
 
@@ -58,22 +74,29 @@ A.I.A.M works with **any** LLM downloaded in LM Studio, but the **Qwen3** family
 
 For smooth tactical audits without overflowing VRAM, apply these settings in LM Studio before launching A.I.A.M:
 
-### 1. Model Load Settings (Developer / My Models → Model Settings → Load)
+### 1. Model Load Settings (`Load` Tab)
 * **Context Length:** Match your VRAM tier (`8192` for 8 GB, `12288` for 12 GB, `16384` for 16 GB+, or up to `32768` for 24 GB+).
 * **GPU Offload:** Set to **Max** (all layers on GPU). Spilling layers onto system RAM slows responses dramatically.
 * **Flash Attention:** **ON** (reduces VRAM usage at longer context lengths).
-* **Offload KV Cache to GPU Memory:** **ON**.
-* *(Optional)* Click **Save** / remember per-model defaults in LM Studio so reloads honour your settings automatically.
+* **Offload KV Cache to GPU Memory:** **ON** (with K/V Cache Quantization if desired).
 
-### 2. Inference & Local Server Settings
+| Load Settings (Part 1) | Load Settings (Part 2 — Flash Attention & KV Cache) |
+| :---: | :---: |
+| ![LM Studio Load Settings 1](AIAMScreenshots/LMstudio/load1.png) | ![LM Studio Load Settings 2](AIAMScreenshots/LMstudio/load2.png) |
+
+### 2. Inference & Local Server Settings (`Inference` Tab)
 * Open the **Developer** tab (left sidebar) and start the **Local Server** on the default port **`1234`** (`http://127.0.0.1:1234`).
 * Make sure **Serve on Local Network** stays **OFF** (localhost only) unless you intentionally run LM Studio on another PC on your home network.
 * **Inference Parameters:** A.I.A.M automatically passes tuned sampling defaults (`Temperature: 0.6`, `Top P: 0.95`, `Presence Penalty: 1.2`) and switches **Deep Audit (`/think`)** vs **Fast Dugout (`/no_think`)** automatically on Qwen3 models—you do not need to edit system prompts inside LM Studio.
 * **Recommended:** Keep LM Studio's `lms` CLI enabled (installed by default under `%USERPROFILE%\.lmstudio\bin\lms.exe`) so A.I.A.M's **Auto-Load** and **Offload VRAM** buttons work seamlessly.
 
+![LM Studio Inference Settings](AIAMScreenshots/LMstudio/inference.png)
+
 ---
 
 ## Step 3: Install A.I.A.M
+
+Download either option from the **[Releases](../../releases)** page:
 
 1. **Windows Installer (Recommended):** `AIAM-Setup-v1.0.0.exe`
    * Installs cleanly into `Program Files`, adds Start Menu shortcuts, and stores your saves and config safely in `%APPDATA%\A.I.A.M\`.
@@ -114,6 +137,9 @@ Copy all three `.fmf` files into:
    * Click **⚙ Settings & Paths** in the top bar.
    * Confirm **FM27 Data Exports Folder** shows **Found** (use **Browse...** if your FM27 Documents or graphics live on a custom drive).
    * Pick your downloaded LM Studio model and matching **Context Length**, then click **Save Settings**.
+
+![A.I.A.M Settings and Folder Paths](AIAMScreenshots/Software/settings_paths.png)
+
 2. **Create a Blank Save:**
    * Enter your Save Slot Name, Club Name, Division, and optional FM27 Club UID, then click **+ Create Blank Save & Enter Dugout**.
 3. **Export Your Squad from FM27:**
