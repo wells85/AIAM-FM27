@@ -34,6 +34,16 @@ A.I.A.M is a locally hosted Windows companion application for **Football Manager
 * **Complete Career Suite:** Isolated per-save SQLite databases, multi-team support (First Team, Reserves, U21, U19), Club DNA & Budgets, Scouting & Moneyball Hub, Training Planner, Season Progression Timeline, and local facepack portrait loading.
 * **One-Click VRAM Offload:** Free your GPU memory with a single click (**⏻ Offload VRAM**) before jumping into FM27 matchdays, then reload your model back in seconds afterwards.
 * **Optional Community Mod Integration:** Direct `.fm` save syncing (Fixtures, League Tables, Finances, Staff & Facilities) plus optional support for **Heffem's Youth Academy** and **Nations Draw** mods.
+* ## Tablet Dugout (Second-Screen LAN Mode)
+
+Want to keep FM27 full-screen on your main monitor and run A.I.A.M on an iPad, Surface, or Android tablet beside you?
+
+1. Open **⚙ Settings & Paths** in A.I.A.M and tick **Allow Tablet / Second-Screen access on my home network (port 5055)**.
+2. Click **Save Settings**, then quit and reopen A.I.A.M.
+3. Open your tablet browser (on the same home Wi-Fi) and type the **`http://`** URL shown in Settings (e.g. `http://192.168.0.x:5055` — do not use `https://`).
+4. If your tablet cannot connect, either tick the optional **Allow Tablet Dugout LAN access** checkbox during installation or copy the one-line Private-network PowerShell firewall command inside **⚙ Settings & Paths**.
+
+*Security note: Tablet Dugout is disabled by default (`127.0.0.1` only). Leave it turned off on public or shared Wi-Fi.*
 
 ---
 
