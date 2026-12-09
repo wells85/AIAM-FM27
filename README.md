@@ -157,6 +157,20 @@ Copy all three `.fmf` files into:
 
 ## Troubleshooting
 
+⚠️ IMPORTANT LM STUDIO 0.4.x SETUP TIP (FIXES "STUCK AT 0.0% / TIMED OUT")
+
+Newer versions of LM Studio default to "Parallel 4", which reserves 4x the memory and can overflow 8 GB–12 GB GPUs onto your CPU, causing Deep Audits to stall until they time out.
+
+Before loading your model in LM Studio:
+1. Open the Load tab and change Max Concurrent Predictions (Parallel) from 4 down to 1.
+2. Turn GPU Offload up to maximum and enable Flash Attention.
+3. Match the model to your GPU VRAM:
+   • 8 GB – 12 GB VRAM: Use Qwen3-8B (Q4_K_M, ~5 GB)
+   • 16 GB+ VRAM: Use Qwen3-14B (Q4_K_M, ~9 GB)
+
+Full visual LM Studio setup screenshots & walkthrough: https://dunwellsoftware.com/aiam.html
+
+
 * **LM Studio shows Offline:** Open LM Studio → **Developer** tab → ensure the Local Server is **Running** on port `1234`, then click the LM Studio status pill in A.I.A.M.
 * **No CSV files found:** Verify Mustermann's Exporter is installed properly and check **⚙ Settings & Paths** to confirm A.I.A.M is pointing at your `Football Manager 27\data exports` folder.
 * **Player faces not showing:** Ensure **Show Screen IDs** is enabled in FM27 before exporting, and point **FM27 Graphics / Facepack Folder** in Settings to your `graphics` folder.
