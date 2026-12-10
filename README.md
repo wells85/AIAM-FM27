@@ -34,7 +34,10 @@ A.I.A.M is a locally hosted Windows companion application for **Football Manager
 * **Complete Career Suite:** Isolated per-save SQLite databases, multi-team support (First Team, Reserves, U21, U19), Club DNA & Budgets, Scouting & Moneyball Hub, Training Planner, Season Progression Timeline, and local facepack portrait loading.
 * **One-Click VRAM Offload:** Free your GPU memory with a single click (**⏻ Offload VRAM**) before jumping into FM27 matchdays, then reload your model back in seconds afterwards.
 * **Optional Community Mod Integration:** Direct `.fm` save syncing (Fixtures, League Tables, Finances, Staff & Facilities) plus optional support for **Heffem's Youth Academy** and **Nations Draw** mods.
-* ## Tablet Dugout (Second-Screen LAN Mode)
+
+---
+
+## Tablet Dugout (Second-Screen LAN Mode)
 
 Want to keep FM27 full-screen on your main monitor and run A.I.A.M on an iPad, Surface, or Android tablet beside you?
 
@@ -86,8 +89,9 @@ For smooth tactical audits without overflowing VRAM, apply these settings in LM 
 
 ### 1. Model Load Settings (`Load` Tab)
 * **Context Length:** Match your VRAM tier (`8192` for 8 GB, `12288` for 12 GB, `16384` for 16 GB+, or up to `32768` for 24 GB+).
+* **Max Concurrent Predictions (Parallel):** Set to **`1`** (newer LM Studio `0.4.x` builds default to `4`, which multiplies KV cache usage and can stall 8 GB–12 GB GPUs).
 * **GPU Offload:** Set to **Max** (all layers on GPU). Spilling layers onto system RAM slows responses dramatically.
-* **Flash Attention:** **ON** (reduces VRAM usage at longer context lengths).
+* **Flash Attention:** **ON** for NVIDIA/AMD GPUs (reduces VRAM usage at longer context lengths). **Turn OFF on Intel GPUs** (Vulkan drivers can hang on prompt processing with Flash Attention enabled).
 * **Offload KV Cache to GPU Memory:** **ON** (with K/V Cache Quantization if desired).
 
 | Load Settings (Part 1) | Load Settings (Part 2 — Flash Attention & KV Cache) |
@@ -108,9 +112,10 @@ For smooth tactical audits without overflowing VRAM, apply these settings in LM 
 
 Download either option from the **[Releases](../../releases)** page:
 
-1. **Windows Installer (Recommended):** `AIAM-Setup-v1.0.0.exe`
-   * Installs cleanly into `Program Files`, adds Start Menu shortcuts, and stores your saves and config safely in `%APPDATA%\A.I.A.M\`.
-2. **Portable ZIP:** `AIAM-v1.0.0-Portable-Win64.zip`
+1. **Windows Installer (Recommended):** `AIAM-Setup-v1.1.1.exe`
+   * Installs cleanly into `Program Files`, adds Desktop/Start Menu shortcuts with the A.I.A.M icon, offers an optional Private-network Windows Firewall rule for Tablet Dugout, and stores your saves and config safely in `%APPDATA%\A.I.A.M\`.
+   * *Upgrading from v1.0.0 or v1.1.0?* Run the new installer straight over the top—your saves and settings stay intact.
+2. **Portable ZIP:** `AIAM-v1.1.1-Portable-Win64.zip`
    * Extract anywhere and run `AIAM.exe`. Includes `portable.txt`, storing all saves and config inside a local `aiam_data\` folder next to the executable.
 
 > **Windows SmartScreen Notice:** Because A.I.A.M is an independently published freeware executable without a paid commercial code-signing certificate, Windows SmartScreen may display *"Windows protected your PC"* on first run. Click **More info → Run anyway** to proceed.
@@ -172,18 +177,24 @@ Copy all three `.fmf` files into:
 >
 > Before loading your model in LM Studio:
 > 1. Open the **Load** tab and change **Max Concurrent Predictions (Parallel)** from `4` down to **`1`**.
-> 2. Turn **GPU Offload** up to maximum and enable **Flash Attention**.
+> 2. Turn **GPU Offload** up to maximum and enable **Flash Attention** *(keep Flash Attention **OFF** on Intel GPUs)*.
 > 3. Match the model to your GPU VRAM:
+>    - **Intel Integrated Graphics (UHD / Iris Xe):** Use **Qwen3-4B** (`Q4_K_M`, ~2.5 GB) at `8,192` context
 >    - **8 GB – 12 GB VRAM:** Use **Qwen3-8B** (`Q4_K_M`, ~5 GB)
 >    - **16 GB+ VRAM:** Use **Qwen3-14B** (`Q4_K_M`, ~9 GB)
 >
 > 📸 **Full visual LM Studio setup screenshots & walkthrough:** [dunwellsoftware.com/aiam.html](https://dunwellsoftware.com/aiam.html)
 
+---
+
+## Troubleshooting
 
 * **LM Studio shows Offline:** Open LM Studio → **Developer** tab → ensure the Local Server is **Running** on port `1234`, then click the LM Studio status pill in A.I.A.M.
 * **No CSV files found:** Verify Mustermann's Exporter is installed properly and check **⚙ Settings & Paths** to confirm A.I.A.M is pointing at your `Football Manager 27\data exports` folder.
 * **Player faces not showing:** Ensure **Show Screen IDs** is enabled in FM27 before exporting, and point **FM27 Graphics / Facepack Folder** in Settings to your `graphics` folder.
 * **Slow responses (1–2 tokens/sec):** Your model or context length is spilling into system RAM. Lower **Context Length** in **⚙ Settings & Paths** (e.g. `16384` → `8192`) or switch to **Qwen3-8B (`Q4_K_M`)**.
+* **Intel GPU / Integrated Graphics hanging on "Processing Prompt":** In A.I.A.M **⚙ Settings & Paths**, drop **Context Length** to `8,192` and untick **Auto-load model into VRAM on startup**. In LM Studio's **Load** tab, set **Parallel = 1** and turn **Flash Attention OFF**. If you are using Intel integrated graphics (UHD / Iris Xe) rather than a dedicated Arc card, switch to **Qwen3-4B (`Q4_K_M`)** for fast, reliable responses.
+* **Scrambled squad columns from custom FM27 views:** As of **v1.1.1**, A.I.A.M automatically detects and repairs reversed Mustermann Exporter header rows on both Squad and Scouting Shortlist imports. If an older build scrambled your table, open **Exports**, click **Clear Active Team**, and re-import your CSV.
 
 ---
 
