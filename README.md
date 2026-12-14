@@ -3,9 +3,9 @@
 **Offline-First · Local GPU (LM Studio) or Optional Cloud API (BYOK) · Dual-Phase FM27 Tactical Workbench**  
 *Developed by Craig Wells · [Dunwell Software](https://www.dunwellsoftware.com)*
 
-A.I.A.M is a locally hosted Windows companion application for **Football Manager 27**. Run **100% offline on your own GPU via LM Studio** (default), or attach your own free-tier or paid **Cloud API key (BYOK)**—such as **Google Gemini**, **OpenRouter**, **Groq**, **OpenAI**, or any OpenAI-compatible endpoint—if you play FM27 on a laptop without a dedicated GPU.
+A.I.A.M is a locally hosted Windows companion application for **Football Manager 27**. Run **100% offline on your own GPU via LM Studio** (default), or attach your own free-tier or paid **Cloud API key (BYOK)**,such as **Google Gemini**, **OpenRouter**, **Groq**, **OpenAI**, or any OpenAI-compatible endpoint, if you play FM27 on a laptop without a dedicated GPU.
 
-No Dunwell Software accounts, no subscriptions, and no telemetry—your career databases, tactics, squad exports, and API keys stay strictly on your own PC.
+No Dunwell Software accounts, no subscriptions, and no telemetry, your career databases, tactics, squad exports, and API keys stay strictly on your own PC.
 
 > **Important Disclaimer — Model & Hardware Variance**  
 > Tactical depth, reasoning quality, and formatting consistency **will vary depending on the model you choose**. Locally, larger models such as **Qwen3-14B** on 16 GB+ VRAM handle full squad dossiers with deeper tactical nuance than 4B/8B models; in Cloud API mode, free-tier models such as **Google Gemini (`gemini-3.5-flash-lite` / `gemini-4-hydrogen`)** or **OpenRouter (`openrouter/free`)** deliver fast audits on any laptop.
@@ -14,7 +14,7 @@ No Dunwell Software accounts, no subscriptions, and no telemetry—your career d
 
 ## What's New in v1.2.0
 
-* **Optional Cloud API (BYOK) Engine — No Dedicated GPU Required:** Switch between **Local AI (LM Studio — 100% Offline)** and **Cloud API (BYOK)** directly inside **⚙ Settings & Paths** with built-in presets for **Google Gemini (Free Tier)**, **OpenRouter**, **Groq**, **OpenAI**, and **Custom OpenAI-Compatible** endpoints (DeepSeek, Mistral, Ollama).
+* **Optional Cloud API (BYOK) Engine, No Dedicated GPU Required:** Switch between **Local AI (LM Studio — 100% Offline)** and **Cloud API (BYOK)** directly inside **⚙ Settings & Paths** with built-in presets for **Google Gemini (Free Tier)**, **OpenRouter**, **Groq**, **OpenAI**, and **Custom OpenAI-Compatible** endpoints (DeepSeek, Mistral, Ollama).
 * **Live Connection Probe & Automatic `503` Backoff:** Test your key, endpoint, and Model ID in one click with **⚡ Test Connection**, with clear error guidance and automatic retry backoff for temporary provider spikes.
 * **Host-PC Key Security:** API keys are saved locally in `settings.json`, masked in the browser (`••••xxxx`), and locked so they can only be modified on the host PC—never from a Tablet Dugout browser.
 * **Includes All v1.1.x Improvements:** Opt-in **Tablet Dugout (Second-Screen LAN Mode)**, automatic repair of reversed Mustermann Exporter CSV headers (preserving `Technique` and all attributes), and clean socket handling.
